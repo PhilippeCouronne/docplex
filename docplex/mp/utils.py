@@ -962,3 +962,14 @@ class _MockIterableConstant(MockIterable):
     def __getitem__(self, index):
         return self.constant
 
+
+def float_to_string_nb_digits(xf: float, nb_digits: int=6) ->str:
+    """
+    Converts a float to a string with a given number of digits, should switch to gG  above some threshold
+    :param xf: the float to convert
+    :param nb_digits: number of digits to display
+    :return:
+    """
+    nb_digits = max(0, nb_digits)
+    s_raw = f"{xf:.{nb_digits}f}"
+    return s_raw.rstrip('0').rstrip('.')

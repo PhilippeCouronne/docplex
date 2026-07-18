@@ -8,7 +8,7 @@
 from docplex.mp.constants import ComparisonType, UpdateEvent
 from docplex.mp.basic import Expr, ModelingObjectBase, _SubscriptionMixin
 from docplex.mp.operand import LinearOperand
-from docplex.mp.utils import is_int, is_number, iter_emptyset, is_quad_expr
+from docplex.mp.utils import is_int, is_number, iter_emptyset, is_quad_expr, float_to_string_nb_digits
 from docplex.mp.dvar import is_var
 # ----------------------------
 # kept for compatibility
@@ -1381,8 +1381,7 @@ class ConstantExpr(_SubscriptionMixin, AbstractLinearExpr):
 
     def to_string(self, nb_digits=None, use_space=False):
         actual_nb_digits = self.model.float_precision if nb_digits is None else nb_digits
-        s_raw = f"{self._constant:.{actual_nb_digits}f}"
-        return s_raw.rstrip('0').rstrip('.')
+        return float_to_string_nb_digits(self._constant, actual_nb_digits)
 
     def to_stringio(self, oss, nb_digits, use_space, var_namer=lambda v: v.name):
         self._num_to_stringio(oss, self._constant, nb_digits)
