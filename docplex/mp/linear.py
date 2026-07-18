@@ -1381,7 +1381,8 @@ class ConstantExpr(_SubscriptionMixin, AbstractLinearExpr):
 
     def to_string(self, nb_digits=None, use_space=False):
         actual_nb_digits = self.model.float_precision if nb_digits is None else nb_digits
-        return f"{self._constant:.{actual_nb_digits}g}"
+        s_raw = f"{self._constant:.{actual_nb_digits}f}"
+        return s_raw.rstrip('0').rstrip('.')
 
     def to_stringio(self, oss, nb_digits, use_space, var_namer=lambda v: v.name):
         self._num_to_stringio(oss, self._constant, nb_digits)
