@@ -1858,7 +1858,6 @@ class Model(object):
         """
         candidate_vars = dvars.values() if isinstance(dvars, dict) else dvars
         checked_vars = list(self._checker.typecheck_var_seq(candidate_vars, caller="Model.change_var_types"))
-
         parsefn = self._parse_vartype
         if is_iterable(vartype_args, accept_string=False):
             new_vartypes = [parsefn(vt_arg) for vt_arg in vartype_args]
@@ -7278,7 +7277,7 @@ class Model(object):
     def _is_user_cut_constraint(self, lineart_ct):
         # INTERNAL
         return any(lc is lineart_ct for lc in self.iter_user_cut_constraints())
-    
+
     def get_opl_var(self):
         variable_names = [var.get_name() for var in self.iter_variables()]
         variables_itself = [var for var in self.iter_variables()]
@@ -7324,7 +7323,7 @@ class Model(object):
                     for key, val in src.items():
                         if isinstance(val, dict):
                             dst[key] = {}
-                            stack.append((val, dst[key])) 
+                            stack.append((val, dst[key]))
                         else:
                             dst[key] = sol.get_value(val)
                 class DictToObjVal(dict):
@@ -7335,7 +7334,7 @@ class Model(object):
                         setattr(self, 'variable_names', list(dictionary))
                 return DictToObjVal(sol_dict)
         return DictToObj(decision_vars)
-    
+
     def export_dat(self, path=''):
         def validate_path(filepath: str):
             """Ensure the directory exists and path is writable."""
