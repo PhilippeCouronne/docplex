@@ -3,6 +3,15 @@
 .ipynb_checkpoints
 __pycache__
 
+# uv / virtual environments
+.venv/
+.python-version
+
+# build artifacts
+/build/
+/dist/
+*.egg-info/
+
 
 # ignore pydev projects
 .project
