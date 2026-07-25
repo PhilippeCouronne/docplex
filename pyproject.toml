@@ -7,13 +7,12 @@ name = "docplex"
 version = "2.32.257"
 description = "The IBM Decision Optimization CPLEX Modeling for Python"
 readme = "README.rst"
-requires-python = ">=3.8"`
+requires-python = ">=3.8"
 license = { text = "Apache 2.0" }
 authors = [{ name = "The IBM Decision Optimization on Cloud team" }]
 keywords = ["optimization", "cplex", "cpo"]
 dependencies = [
     "cloudpickle>=3.1.2",
-    "six",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -41,6 +40,7 @@ docplex = "docplex.util.cli:main"
 
 [project.optional-dependencies]
 examples = ["numpy", "pandas", "scipy", "matplotlib"]
+dev = ["xlrd", "yappi", "coverage"]
 
 [tool.setuptools.packages.find]
 include = ["docplex*"]
