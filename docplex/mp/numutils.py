@@ -115,6 +115,54 @@ class _NumPrinter(object):
             except AttributeError:
                 return '%d' % num
 
+def format_number(num, precision=3, max_fixed=1e+7, min_fixed=None):
+    """ Formats a number as a compact string.
+
+    Integral values are printed as plain integers, moderate floats with up to
+    `precision` decimals and no trailing zeros, and large or very small floats
+    in scientific notation with a trimmed mantissa.
+
+    :param num: the number to format (int or float).
+    :param precision: maximum number of decimals used for floats (default 3).
+        Trailing zeros are stripped, so 3.1 prints as '3.1', not '3.100'.
+    :param max_fixed: floats whose absolute value is greater than or equal to
+        this switch to scientific notation (default 1e+7).
+    :param min_fixed: nonzero floats whose absolute value is < this switch to
+        scientific notation. When None (default), 10 ** -precision is used,
+        i.e. exactly those values that fixed notation would flatten to zero.
+
+    :return: a string.
+
+    Example:
+        >> format_number(1)
+        >> '1'
+        >> format_number(3.1415)
+        >> '3.142'
+        >> format_number(1e+20)
+        >> '1e+20'
+    """
+    if min_fixed is None:
+        min_fixed = 10.0 ** -precision
+    try:
+        is_int = num.is_integer()  # the is_integer() function is faster than testing: num == int(num)
+    except AttributeError:
+        return '%d' % num  # an int (or anything int-like): always plain
+    if num != num or num - num != 0:
+        return str(num)  # nan, +inf, -inf
+    abs_num = -num if num < 0 else num
+    if abs_num >= max_fixed or (abs_num != 0 and abs_num < min_fixed):
+        mantissa, exponent = ('%.*e' % (precision, num)).split('e')
+        if '.' in mantissa:
+            mantissa = mantissa.rstrip('0').rstrip('.')
+        return '%se%s' % (mantissa, exponent)
+    elif is_int:
+        return '%d' % num
+    else:
+        formatted = '%.*f' % (precision, num)
+        if '.' in formatted:  # guard: rstrip('0') would eat the '0' of '30'
+            formatted = formatted.rstrip('0').rstrip('.')
+        return formatted
+
 def compute_tolerance(baseline: float, abstol: float, reltol: float) -> float:
     """ Computes effective tolerance from a baseline value and relative and absolute tolerances.
 
