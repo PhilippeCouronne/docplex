@@ -89,8 +89,6 @@ try:
 except ImportError:
     pandas = None
 
-from six import iteritems
-
 from docplex.util import lazy
 
 
@@ -169,7 +167,7 @@ def default_solution_storage_handler(env, solution):
         env: The :class:`~Environment`
         solution: a dict containing the solution.
     '''
-    for (name, value) in iteritems(solution):
+    for (name, value) in solution.items():
         if pandas and isinstance(value, pandas.DataFrame):
             _, ext = os.path.splitext(name)
             if ext.lower() == '':
